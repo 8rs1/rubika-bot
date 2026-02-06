@@ -29,11 +29,11 @@ export default {
 					// 	text: JSON.stringify(res.update, null, 2),
 					// });
 					if (req.data.ok) {
-						const response = await rubikaSendMessage(env.RUBIKA_API_KEY, res.update.chat_id, 'پیام با موفقیت ارسال شد', {
+						await rubikaSendMessage(env.RUBIKA_API_KEY, res.update.chat_id, 'پیام با موفقیت ارسال شد', {
 							reply_to_message_id: res.update.new_message.message_id,
 						});
 					}
-					return new Response(JSON.stringify(response, null, 2));
+					return new Response(JSON.stringify(req, null, 2));
 				} catch (err) {
 					return new Response(`Telegram API error:`, err.response?.data || err.message);
 				}
